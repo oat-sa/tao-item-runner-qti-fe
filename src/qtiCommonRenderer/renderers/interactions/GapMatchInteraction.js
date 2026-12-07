@@ -28,6 +28,7 @@ import containerHelper from 'taoQtiItem/qtiCommonRenderer/helpers/container';
 import pciResponse from 'taoQtiItem/qtiCommonRenderer/helpers/PciResponse';
 import interact from 'interact';
 import interactUtils from 'ui/interactUtils';
+import instructionMgr from 'taoQtiItem/qtiCommonRenderer/helpers/instructions/instructionManager';
 
 /**
  * Global variable to count number of choice usages:
@@ -55,6 +56,7 @@ var setChoice = function (interaction, $choice, $target) {
     }
 
     containerHelper.triggerResponseChangeEvent(interaction);
+    instructionMgr.validateInstructions(interaction);
 };
 
 var unsetChoice = function (interaction, $choice) {
@@ -73,6 +75,7 @@ var unsetChoice = function (interaction, $choice) {
     if (!interaction.swapping) {
         //set correct response
         containerHelper.triggerResponseChangeEvent(interaction);
+        instructionMgr.validateInstructions(interaction);
     }
 };
 
@@ -131,6 +134,13 @@ const render = function (interaction) {
     var _unsetChoice = function ($choice) {
         return unsetChoice(interaction, $choice);
     };
+
+    //set up the constraints instructions
+    instructionMgr.minMaxChoiceInstructions(interaction, {
+        min: interaction.attr('minAssociations'),
+        max: interaction.attr('maxAssociations'),
+        getResponse: _getRawResponse
+    });
 
     // Drag & drop handlers
 
