@@ -959,6 +959,18 @@ const render = function render(interaction) {
 
         //clicking the paper to reset selection
         _paperUnSelect(interaction);
+
+        //set up the constraints instructions
+        instructionMgr.minMaxChoiceInstructions(interaction, {
+            min: interaction.attr('minAssociations'),
+            max: interaction.attr('maxAssociations'),
+            getResponse: _getRawResponse,
+            onError: function (data) {
+                if (data && data.target) {
+                    graphic.highlightError(data.target);
+                }
+            }
+        });
     });
 };
 
