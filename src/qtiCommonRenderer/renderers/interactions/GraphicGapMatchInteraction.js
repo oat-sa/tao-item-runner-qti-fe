@@ -414,6 +414,7 @@ const _removePlacedGapFiller = function _removePlacedGapFiller(interaction, $pla
     $sourceFiller.find('img').removeAttr('draggable');
 
     containerHelper.triggerResponseChangeEvent(interaction);
+    instructionMgr.validateInstructions(interaction);
 };
 
 const _iFrameDragFix = function _iFrameDragFix(draggableSelectorOrElement, target) {
@@ -569,6 +570,7 @@ const _selectShape = function _selectShape(interaction, element, gapFillerId, tr
             }
 
             containerHelper.triggerResponseChangeEvent(interaction);
+            instructionMgr.validateInstructions(interaction);
 
             interact($placedFiller.get(0)).on('tap', function (e) {
                 e.preventDefault();
