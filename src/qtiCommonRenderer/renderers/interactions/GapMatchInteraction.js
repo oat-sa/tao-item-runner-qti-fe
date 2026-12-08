@@ -364,6 +364,17 @@ const render = function (interaction) {
         const isRemoving = $target.hasClass('filled') && !$activeChoice;
 
         if (isInserting) {
+            const maxAssociations = parseInt(interaction.attr('maxAssociations'), 10) || 0;
+            if (
+                !targetSerial &&
+                !interaction.responseMappingMode &&
+                maxAssociations > 0 &&
+                _getRawResponse(interaction).length >= maxAssociations
+            ) {
+                instructionMgr.validateInstructions(interaction, { target: $target });
+                _resetSelection();
+                return;
+            }
             // place choice from the choice area to the gap.
             if (targetSerial) {
                 // remove existing placed choice if gap is filled.

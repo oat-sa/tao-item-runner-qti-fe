@@ -452,6 +452,17 @@ const _selectShape = function _selectShape(interaction, element, gapFillerId, tr
     if (typeof trackResponse === 'undefined') {
         trackResponse = true;
     }
+    const maxAssociations = parseInt(interaction.attr('maxAssociations'), 10) || 0;
+    if (
+        trackResponse &&
+        !interaction.responseMappingMode &&
+        maxAssociations > 0 &&
+        _getRawResponse(interaction).length >= maxAssociations
+    ) {
+        _shapesUnSelectable(interaction);
+        instructionMgr.validateInstructions(interaction, { target: element });
+        return;
+    }
     const $active = gapFillerId ? $gapList.find(`[data-identifier="${gapFillerId}"]`) : $gapList.find('.active:first');
 
     if ($active.length) {
