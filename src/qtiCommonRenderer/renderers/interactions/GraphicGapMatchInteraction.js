@@ -414,6 +414,7 @@ const _removePlacedGapFiller = function _removePlacedGapFiller(interaction, $pla
     $sourceFiller.find('img').removeAttr('draggable');
 
     containerHelper.triggerResponseChangeEvent(interaction);
+    instructionMgr.validateInstructions(interaction);
 };
 
 const _iFrameDragFix = function _iFrameDragFix(draggableSelectorOrElement, target) {
@@ -450,6 +451,17 @@ const _selectShape = function _selectShape(interaction, element, gapFillerId, tr
 
     if (typeof trackResponse === 'undefined') {
         trackResponse = true;
+    }
+    const maxAssociations = parseInt(interaction.attr('maxAssociations'), 10) || 0;
+    if (
+        trackResponse &&
+        !interaction.responseMappingMode &&
+        maxAssociations > 0 &&
+        _getRawResponse(interaction).length >= maxAssociations
+    ) {
+        _shapesUnSelectable(interaction);
+        instructionMgr.validateInstructions(interaction, { target: element });
+        return;
     }
     const $active = gapFillerId ? $gapList.find(`[data-identifier="${gapFillerId}"]`) : $gapList.find('.active:first');
 
@@ -569,6 +581,7 @@ const _selectShape = function _selectShape(interaction, element, gapFillerId, tr
             }
 
             containerHelper.triggerResponseChangeEvent(interaction);
+            instructionMgr.validateInstructions(interaction);
 
             interact($placedFiller.get(0)).on('tap', function (e) {
                 e.preventDefault();
@@ -959,6 +972,19 @@ const render = function render(interaction) {
 
         //clicking the paper to reset selection
         _paperUnSelect(interaction);
+
+        //set up the constraints instructions
+        instructionMgr.minMaxChoiceInstructions(interaction, {
+            min: interaction.attr('minAssociations'),
+            max: interaction.attr('maxAssociations'),
+            getResponse: _getRawResponse,
+            choiceCount: false,
+            onError: function (data) {
+                if (data && data.target) {
+                    graphic.highlightError(data.target);
+                }
+            }
+        });
     });
 };
 
