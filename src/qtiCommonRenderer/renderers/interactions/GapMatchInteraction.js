@@ -139,7 +139,8 @@ const render = function (interaction) {
     instructionMgr.minMaxChoiceInstructions(interaction, {
         min: interaction.attr('minAssociations'),
         max: interaction.attr('maxAssociations'),
-        getResponse: _getRawResponse
+        getResponse: _getRawResponse,
+        choiceCount: false
     });
 
     // Drag & drop handlers
@@ -483,6 +484,8 @@ var destroy = function (interaction) {
     interact($container.find('.choice-area').selector + ' .qti-choice').unset();
     interact($container.find('.qti-flow-container').selector + ' .gapmatch-content').unset();
     $(document.body).off('click.gap-match');
+
+    instructionMgr.removeInstructions(interaction);
 
     //restore selection
     $container.find('.gapmatch-content').empty();

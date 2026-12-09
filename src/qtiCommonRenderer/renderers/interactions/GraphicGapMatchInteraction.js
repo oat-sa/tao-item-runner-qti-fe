@@ -978,6 +978,7 @@ const render = function render(interaction) {
             min: interaction.attr('minAssociations'),
             max: interaction.attr('maxAssociations'),
             getResponse: _getRawResponse,
+            choiceCount: false,
             onError: function (data) {
                 if (data && data.target) {
                     graphic.highlightError(data.target);
