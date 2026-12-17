@@ -110,7 +110,7 @@ var instructionManager = {
             min = options.min || 0,
             max = options.max || 0,
             getResponse = options.getResponse,
-            onError = options.onError || _.noop(),
+            onError = options.onError || _.noop,
             choiceCount = options.choiceCount === false ? false : _.size(interaction.getChoices()),
             minInstructionSet = false,
             msg;
